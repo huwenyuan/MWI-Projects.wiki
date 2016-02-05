@@ -1,4 +1,4 @@
-##1. Log for Switchover
+####1. Log for Switchover
 
 **1) Basestation Ready:**
 
@@ -46,7 +46,7 @@
 
    `"Control Center changed"`
    
-##2. Trap
+####2. Trap
 
 **1) Receiving trap**
 
@@ -56,13 +56,13 @@
 
    `"Equipment xxxxxx status changed to 3"`      -- 3 is Major Alarm
    
-##3. Database Update
+####3. Database Update
 
 **1) Receive data change request**
 
    `"Received request: ChangeDataList"`
    
-##4. Client Login
+####4. Client Login
 
 **1) Retrive latest alarms**
 
