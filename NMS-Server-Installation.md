@@ -82,77 +82,51 @@ Refer to: http://crashmag.net/resetting-the-root-password-for-mysql-running-on-r
    `192.168.20.62 NMS-Server-2`
 
 #####Install Net-SNMP on CentOS
->sudo yum install net-snmp-perl
+  `$ sudo yum install net-snmp-perl`  
+To install net-snmp utilities e.g. snmpget, snmpset...
+  `$ sudo yum install net-snmp-utils`  
+**!! CANNOT USE:**
+  `$ sudo yum install perl-Net-SNMP`
 
-!! CANNOT USE:
->sudo yum install perl-Net-SNMP
+#####Open port 162 on CentOS
+Add line:  
+  `-A INPUT -p udp --port 162 -j ACCEPT`  
+in `/etc/sysconfig/iptables` file.
 
+#####Check whether port 162 is Opened
+  `$ grep 162 /etc/services`
 
-Open port 162 on CentOS:
-========================
-Add line:
--A INPUT -p udp --port 162 -j ACCEPT
-in /etc/sysconfig/iptables file
+#####Others
+1. Use vim to convert file to unix format:  
+   `:set ff=unix`
+2. Install telnet on CentOS:  
+   `$ yum install telnet telnet-client -y`
 
+######Modules need to be installed on CentOS:
+1) yum install net-snmp-perl
+2) yum install perl-DBI
+3) yum install perl-DBD-mysql
+4) yum install perl-Log-Log4perl
 
-Check port 162 is Opened:
-=========================
->grep 162 /etc/services
+######Test Generate Trap locally:
+  `$ snmptrap -v 2c -c public localhost '' snmpTraps SNMPv2-MIB::sysLocation.0 s "Just Here"`
 
-
-
-Some Linux Command:
-===================
-
-1. Change user's access right to a file:
-   >sudo chmod 666 filename
-   4 - read, 2 - write, 1 - execute
-
-2. Reset user's password
-   >su
-   >passwd username
-
-3. Use vim to convert file to unix format:
-   :set ff=unix
-
-4. Install telnet on CentOS:
-   >yum install telnet telnet-client -y
-
-
-Modules need to be installed on CentOS:
-=======================================
-1: >yum install net-snmp-perl
-2: >yum install perl-DBI
-3: >yum install perl-DBD-mysql
-4: >yum install perl-Log-Log4perl
-
-
-Test Generate Trap locally:
-============================
-
->snmptrap -v 2c -c public localhost '' snmpTraps SNMPv2-MIB::sysLocation.0 s "Just Here"
-
-
-
-## FullVision TRAP OID:
+######FullVision TRAP OID:
 1.3.6.1.4.1.11.2.17.1.0.58916872
 
-## UEM TRAP OID:
+###### UEM TRAP OID:
 1.3.6.1.4.1.161.3.10.104.1
 
-
-Network configuration for NMS1 and NMS2:
-========================================
+######Network configuration for NMS1 and NMS2:
 use "System" - "Preference" - "Network Configuration"
 
-For NMS1:
----------
-eth0:
-* IP: 192.168.22.61
-* GW: 192.168.22.254 (default)
+######For NMS1
+* eth0:
+  * IP: 192.168.22.61
+  * GW: 192.168.22.254 (default)
 
-eth3:
-* IP: 192.168.20.61*
-* GW: 138.75.180.95/32 via 192.168.20.254
-      138.75.180.85/32 via 192.168.20.254
+* eth3:
+  * IP: 192.168.20.61*
+  * GW: 138.75.180.95/32 via 192.168.20.254  
+        138.75.180.85/32 via 192.168.20.254
 
