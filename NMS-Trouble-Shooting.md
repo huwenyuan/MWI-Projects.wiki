@@ -71,7 +71,7 @@
 ##Cannot connect to NMS Server from NMS Client
 The NMS server is running on VMware. When starting NMS client, got error "Error occurred on connection creation [192.168.21.61:42544]. - cause: java.net.ConnectException: Connection timed out: connect"
 
-The reason is when copy VM machine from one place to another place, it will create a new network interface. For example, previously the NIC is eth1, after copy the VM machine, it uses eth2 as active NIC. But in /etc/sysconfig/iptables, still configured as eth0:  
+The reason is when copy VM machine from one place to another place, it will create a new network interface. For example, previously the NIC is eth1, after copy the VM machine, it uses eth2 as active NIC. But in `/etc/sysconfig/iptables`, still configured as eth0:  
     `-A INPUT -i eth0 -j ACCEPT`  
 change it to:  
     `-A INPUT -i eth2 -j ACCEPT`  
