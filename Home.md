@@ -1,5 +1,6 @@
 ##IP Address Redirect
 Goal: redirect ip address 192.168.11.1 to local ip address 192.168.2.192
+
 1) use command `netsh int ip sh int` to find interface idx. For example, the result is
 ```
 Idx     Met         MTU          State                  Name
